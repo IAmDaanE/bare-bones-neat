@@ -13,7 +13,7 @@ I used this library in some of my projects:
 
 ## About the Project
 
-It has very nice visualizations for training and inference, made with pygame-ce
+It has nice visualizations for training and inference, made with pygame-ce
 
 The weights and biases are just stored as regular python array, since the networks are usually not very big this doesn't slow things down too much. When training is done the model can be saved. The connections, weights, biases... Will be stored in json files. They can then later be loaded in for inference.
 
