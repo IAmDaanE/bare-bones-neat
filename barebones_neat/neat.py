@@ -43,8 +43,17 @@ class NEAT:
             self.species[0].append({
                 "genome_class": genome_class, 
                 "fitness_score": 0, 
-                "compiled_genome_class": CompiledGenome(init_conns, init_weights, genome_class.biases.copy(), self.use_softmax, genome_class.nodes), 
+                "compiled_genome_class": CompiledGenome(init_conns, init_weights, genome_class.biases.copy(), self.use_softmax, genome_class.nodes.copy()), 
             })
+        for i, genome in enumerate(self.species[0]):
+            g = genome["genome_class"]
+            print(
+                f"Genome {i}:",
+                id(g),
+                id(g.nodes),
+                id(g.connections),
+                id(g.biases)
+            )
         self.representatives = []
 
     def compile_genomes(self):
