@@ -30,6 +30,8 @@ class Genome:
                 next_innov += 1
 
     def mutate(self, neat_class):
+        print("MUTATING GENOME:", id(self))
+        print("NODES BEFORE:", len(self.nodes))
         choice = random.random() * 100
         if choice > 100 - self.chances["new_node"]:
             self.new_node(neat_class)
@@ -39,6 +41,8 @@ class Genome:
             self.change_weight()
         else:
             self.change_bias()
+        print("NODES AFTER:", len(self.nodes))
+        print("GENOME ID:", id(self))
 
     def new_node(self, neat_class):
         print("BEFORE:", self.nodes)
