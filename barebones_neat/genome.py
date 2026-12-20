@@ -30,6 +30,7 @@ class Genome:
                 next_innov += 1
 
     def mutate(self, neat_class):
+        print("mutate() called brev")
         choice = random.random() * 100
         if choice > 100 - self.chances["new_node"]:
             self.new_node(neat_class)
@@ -41,7 +42,6 @@ class Genome:
             self.change_bias()
 
     def new_node(self, neat_class):
-        print("new_node() called brev")
         if not self.connections:
             return
         active_conns = [c for c in self.connections.values() if c.enabled]
