@@ -45,6 +45,7 @@ class Genome:
         print("GENOME ID:", id(self))
 
     def new_node(self, neat_class):
+        print("NEW NODE GENOME:", id(self))
         print("BEFORE:", self.nodes)
         if not self.connections:
             return
