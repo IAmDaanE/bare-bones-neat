@@ -41,6 +41,7 @@ class Genome:
             self.change_bias()
 
     def new_node(self, neat_class):
+        print("new_node() called brev")
         if not self.connections:
             return
         active_conns = [c for c in self.connections.values() if c.enabled]
@@ -106,6 +107,8 @@ class Genome:
     def check_duplicate(self, node_a, node_b):
         for gene in self.connections.values():
             if gene.from_node_id == node_a and gene.to_node_id == node_b:
+                return True
+            elif gene.from_node_id == node_b and gene.to_node_id == node_a:
                 return True
         return False
 
