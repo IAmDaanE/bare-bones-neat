@@ -4,6 +4,7 @@ My own homemade barebones_neat library (Neuro Evolution of Augmented Topologies)
 
 I used this library in some of my projects:
 - [a simple ai steering model](https://github.com/IAmDaanE/ai-simple-steering)
+- [a chrome dino game ai](https://github.com/IAmDaanE/ai-chrome-dino-game)
 
 ---
 
