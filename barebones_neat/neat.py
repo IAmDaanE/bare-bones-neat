@@ -1,6 +1,7 @@
 import random
 import math
 import json
+import copy
 
 from .genome import Genome
 from .compiled_genome import CompiledGenome
@@ -236,7 +237,7 @@ class NEAT:
                 baby_genome = tournie_pool[-1]
             else:
                 baby_genome = self.species[specie_index][-1]
-            baby_genome_class = baby_genome["genome_class"]
+            baby_genome_class = copy.deepcopy(baby_genome["genome_class"])
             baby_genome_class.mutate(self)     
         self.genome_pool.append(baby_genome_class)
 
