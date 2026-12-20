@@ -30,8 +30,6 @@ class Genome:
                 next_innov += 1
 
     def mutate(self, neat_class):
-        print("MUTATING GENOME:", id(self))
-        print("NODES BEFORE:", len(self.nodes))
         choice = random.random() * 100
         if choice > 100 - self.chances["new_node"]:
             self.new_node(neat_class)
@@ -41,12 +39,8 @@ class Genome:
             self.change_weight()
         else:
             self.change_bias()
-        print("NODES AFTER:", len(self.nodes))
-        print("GENOME ID:", id(self))
 
     def new_node(self, neat_class):
-        print("NEW NODE GENOME:", id(self))
-        print("BEFORE:", self.nodes)
         if not self.connections:
             return
         active_conns = [c for c in self.connections.values() if c.enabled]
@@ -62,7 +56,6 @@ class Genome:
         else:
             node_id = neat_class.node_ids[split_conn_tuple]
         self.nodes.append((node_id, "hidden"))
-        print("APPEND:", (node_id, "hidden"))
         self.biases[node_id] = 0.0
         conn1_tuple = (split_gene.from_node_id, node_id)
         if conn1_tuple not in neat_class.innovation_nums:
@@ -80,8 +73,6 @@ class Genome:
         else:
             innov2 = neat_class.innovation_nums[conn2_tuple]
         self.connections[innov2] = ConnectionGene(node_id, split_gene.to_node_id, split_gene.weight, innov2)
-        print("AFTER:", self.nodes)
-        print("ADDED:", self.nodes[-3:])
 
     def new_connection(self, neat_class):
         attempts = 0
