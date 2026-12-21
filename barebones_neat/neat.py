@@ -2,6 +2,7 @@ import random
 import math
 import json
 import copy
+import os
 
 from .genome import Genome
 from .compiled_genome import CompiledGenome
@@ -241,6 +242,15 @@ class NEAT:
                     highest_fitness_agent = agent
                     highest_fitness = agent["fitness_score"]
         return highest_fitness_agent
+    
+    def get_best_agent_in_specie(self, specie_index):
+        highest_fitness_agent = self.species[specie_index][0]
+        highest_fitness = self.species[specie_index][0]["fitness_score"]
+        for agent in self.species[specie_index]:
+            if agent["fitness_score"] > highest_fitness:
+                highest_fitness_agent = agent
+                highest_fitness = agent["fitness_score"]
+        return highest_fitness_agent
         
     def save_model(self, model_path):
         model_path.mkdir(parents=True, exist_ok=True)
@@ -266,3 +276,29 @@ class NEAT:
 
         with open(model_path / "details.json", "w") as f:
             json.dump({"use_softmax": self.use_softmax}, f)
+
+    def save_all_species(self, model_path):
+        model_path.mkdir(parents=True, exist_ok=True)
+        for i, specie in self.species:
+            model = self.get_best_agent_in_specie(i)
+            conns = model["compiled_genome_class"].conns
+            raw_weights = model["compiled_genome_class"].weights
+            weights = {}
+            for key, value in raw_weights.items():
+                weights[f"{key[0]}, {key[1]}"] = value
+            biases = model["compiled_genome_class"].biases
+            nodes = model["compiled_genome_class"].nodes
+            with open(model_path / f"specie{i}/conns.json", "w") as f:
+                json.dump({"conns": conns}, f)
+    
+            with open(model_path / f"specie{i}/weights.json", "w") as f:
+                json.dump({"weights": weights}, f)
+    
+            with open(model_path / f"specie{i}/biases.json", "w") as f:
+                json.dump({"biases": biases}, f)
+    
+            with open(model_path / f"specie{i}/nodes.json", "w") as f:
+                json.dump({"nodes": nodes}, f)
+    
+            with open(model_path / f"specie{i}/details.json", "w") as f:
+                json.dump({"use_softmax": self.use_softmax}, f)

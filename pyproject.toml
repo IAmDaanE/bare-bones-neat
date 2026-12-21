@@ -10,5 +10,5 @@ where = ["."]
 
 [project]
 name = "barebones_neat"
-version = "1.5.13"
+version = "1.6.0"
 dependencies = ["pygame-ce"]
