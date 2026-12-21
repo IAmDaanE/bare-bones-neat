@@ -56,7 +56,7 @@ class TrainingVisualization:
     def draw_ui_shell(self):
         pygame.draw.rect(self.screen, (0, 0, 0), (0, self.env_height, self.screen.get_width(), 2))
         pygame.draw.rect(self.screen, (0, 0, 0), (420, self.env_height, 2, self.screen.get_height() - self.env_height))
-        pygame.draw.rect(self.screen, (0, 0, 0), (self.env_width - 140, self.env_height - 140, 140, 140), width=2)
+        pygame.draw.rect(self.screen, (0, 0, 0), (self.env_width - 140, self.env_height - 140, 2, 140))
 
     def draw_network(self, compiled_genome, network_surface, hor_padding, vert_padding, left_names_offset, right_names_offset, vert_names_offset, method="stretched", weight_mult=7, max_line_thickness=35):
         width = network_surface.get_width()
@@ -150,6 +150,7 @@ class TrainingVisualization:
         info_surface.fill((255, 255, 255))
         self.draw_info(neat_class, info_surface)
         graph_surface = pygame.Surface((140, 140))
+        graph_surface.fill((255, 255, 255))
         self.draw_fitness_graph(graph_surface, latest_fitness, graph_color=graph_color)
         self.screen.blit(network_surface, (0, self.env_height))
         self.screen.blit(info_surface, (420, self.env_height))
