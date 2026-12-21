@@ -161,7 +161,7 @@ class TrainingVisualization:
         self.screen.blit(graph_surface, (self.env_width - 140, self.env_height))
         self.draw_ui_shell()
 
-    def full_draw(self, compiled_genome, neat_class, network_hor_padding=60, network_vert_padding=20, left_names_offset=50, right_names_offset=8, vert_names_offset=5, network_weight_mult=7, max_line_thickness=35):
+    def full_draw_no_graph(self, compiled_genome, neat_class, network_hor_padding=60, network_vert_padding=20, left_names_offset=50, right_names_offset=8, vert_names_offset=5, network_weight_mult=7, max_line_thickness=35):
         self.screen.fill((255, 255, 255))
         network_surface = pygame.Surface((420, 140))
         network_surface.fill((255, 255, 255))
