@@ -280,6 +280,7 @@ class NEAT:
     def save_all_species(self, model_path):
         model_path.mkdir(parents=True, exist_ok=True)
         for i, specie in enumerate(self.species):
+            os.mkdirs(model_path / f"specie{i}", exist_ok=True)
             model = self.get_best_agent_in_specie(i)
             conns = model["compiled_genome_class"].conns
             raw_weights = model["compiled_genome_class"].weights
