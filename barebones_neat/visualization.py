@@ -138,9 +138,8 @@ class TrainingVisualization:
         self.fitness_history.append(latest_fitness)
         x_values = [i + 1 for i in range(len(self.fitness_history))]
         if self.plotter == None:
-            self.plotter = pgplot.Plotter(["line"], ["fitness history"], True, {"background": "#d31010", "axes": "#ffffff", 0: graph_color})
+            self.plotter = pgplot.Plotter(["line"], ["fitness history"], True, {"background": "#ffffff", "axes": "#ffffff", 0: graph_color}, display_axes=False)
         self.plotter.plot(surface, [[[x_values],[self.fitness_history]]])
-        pygame.image.save(surface, "graph_surface.png")
 
     def full_draw(self, compiled_genome, neat_class, latest_fitness, network_hor_padding=60, network_vert_padding=20, left_names_offset=50, right_names_offset=8, vert_names_offset=5, network_weight_mult=7, max_line_thickness=35, graph_color="#004ed6"):
         self.screen.fill((255, 255, 255))
@@ -155,7 +154,7 @@ class TrainingVisualization:
         self.draw_fitness_graph(graph_surface, latest_fitness, graph_color=graph_color)
         self.screen.blit(network_surface, (0, self.env_height))
         self.screen.blit(info_surface, (420, self.env_height))
-        self.screen.blit(graph_surface, (self.env_width - 140, self.env_height - 140))
+        self.screen.blit(graph_surface, (self.env_width - 140, self.env_height))
         self.draw_ui_shell()
 
 class InferenceVisualization:
