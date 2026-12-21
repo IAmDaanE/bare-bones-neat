@@ -138,7 +138,7 @@ class TrainingVisualization:
         self.fitness_history.append(latest_fitness)
         x_values = [i + 1 for i in range(len(self.fitness_history))]
         if not self.plotter:
-            self.plotter = pgplot.Plotter(["line"], ["fitness history"], True, {"background": "#ffffff", "axes": "#ffffff", 0: graph_color})
+            self.plotter = pgplot.Plotter(["line"], ["fitness history"], True, {"background": "#d31010", "axes": "#ffffff", 0: graph_color})
         self.plotter.plot(surface, [[[x_values],[self.fitness_history]]])
 
     def full_draw(self, compiled_genome, neat_class, latest_fitness, network_hor_padding=60, network_vert_padding=20, left_names_offset=50, right_names_offset=8, vert_names_offset=5, network_weight_mult=7, max_line_thickness=35, graph_color="#004ed6"):
