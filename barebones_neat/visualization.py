@@ -1,6 +1,7 @@
 import pygame
 from .utils import load_font
 from collections import defaultdict, deque
+import pgplot
 
 def calculate_network_layers(inputs, outputs, connections):
     graph = defaultdict(list)
@@ -49,10 +50,13 @@ class TrainingVisualization:
         self.small_font = load_font("JetBrainsMono-Regular", 10)
         self.input_names = input_names
         self.output_names = output_names
+        self.fitness_history = []
+        self.plotter = None
 
     def draw_ui_shell(self):
         pygame.draw.rect(self.screen, (0, 0, 0), (0, self.env_height, self.screen.get_width(), 2))
         pygame.draw.rect(self.screen, (0, 0, 0), (420, self.env_height, 2, self.screen.get_height() - self.env_height))
+        pygame.draw.rect(self.screen, (0, 0, 0), (self.env_width - 140, self.env_height - 140, 140, 140), width=2)
 
     def draw_network(self, compiled_genome, network_surface, hor_padding, vert_padding, left_names_offset, right_names_offset, vert_names_offset, method="stretched", weight_mult=7, max_line_thickness=35):
         width = network_surface.get_width()
@@ -130,7 +134,14 @@ class TrainingVisualization:
         info_surface.blit(mutation_power_text, (8, side_padding + between_padding * 3))
         info_surface.blit(new_node_chance_text, (8, side_padding + between_padding * 4))
 
-    def full_draw(self, compiled_genome, neat_class, network_hor_padding=60, network_vert_padding=20, left_names_offset=50, right_names_offset=8, vert_names_offset=5, network_weight_mult=7, max_line_thickness=35):
+    def draw_fitness_graph(self, surface, latest_fitness, graph_color="#004ed6"):
+        self.fitness_history.append(latest_fitness)
+        x_values = [i + 1 for i in range(len(self.fitness_history))]
+        if not self.plotter:
+            self.plotter = pgplot.Plotter(["line"], ["fitness history"], True, {"background": "#ffffff", "axes": "#ffffff", 0: graph_color})
+        self.plotter.plot(surface, [[[x_values],[self.fitness_history]]])
+
+    def full_draw(self, compiled_genome, neat_class, latest_fitness, network_hor_padding=60, network_vert_padding=20, left_names_offset=50, right_names_offset=8, vert_names_offset=5, network_weight_mult=7, max_line_thickness=35, graph_color="#004ed6"):
         self.screen.fill((255, 255, 255))
         network_surface = pygame.Surface((420, 140))
         network_surface.fill((255, 255, 255))
@@ -138,8 +149,11 @@ class TrainingVisualization:
         info_surface = pygame.Surface((self.env_width - 420, 140))
         info_surface.fill((255, 255, 255))
         self.draw_info(neat_class, info_surface)
+        graph_surface = pygame.Surface((140, 140))
+        self.draw_fitness_graph(graph_surface, latest_fitness, graph_color=graph_color)
         self.screen.blit(network_surface, (0, self.env_height))
         self.screen.blit(info_surface, (420, self.env_height))
+        self.screen.blit(graph_surface, (self.env_width - 140, self.env_height - 140))
         self.draw_ui_shell()
 
 class InferenceVisualization:
