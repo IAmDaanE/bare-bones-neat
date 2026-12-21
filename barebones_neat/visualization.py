@@ -58,6 +58,10 @@ class TrainingVisualization:
         pygame.draw.rect(self.screen, (0, 0, 0), (420, self.env_height, 2, self.screen.get_height() - self.env_height))
         pygame.draw.rect(self.screen, (0, 0, 0), (self.env_width - 140, self.env_height, 2, 140))
 
+    def draw_ui_shell_no_graph(self):
+        pygame.draw.rect(self.screen, (0, 0, 0), (0, self.env_height, self.screen.get_width(), 2))
+        pygame.draw.rect(self.screen, (0, 0, 0), (420, self.env_height, 2, self.screen.get_height() - self.env_height))
+
     def draw_network(self, compiled_genome, network_surface, hor_padding, vert_padding, left_names_offset, right_names_offset, vert_names_offset, method="stretched", weight_mult=7, max_line_thickness=35):
         width = network_surface.get_width()
         height = network_surface.get_height()
@@ -156,6 +160,18 @@ class TrainingVisualization:
         self.screen.blit(info_surface, (420, self.env_height))
         self.screen.blit(graph_surface, (self.env_width - 140, self.env_height))
         self.draw_ui_shell()
+
+    def full_draw(self, compiled_genome, neat_class, network_hor_padding=60, network_vert_padding=20, left_names_offset=50, right_names_offset=8, vert_names_offset=5, network_weight_mult=7, max_line_thickness=35):
+        self.screen.fill((255, 255, 255))
+        network_surface = pygame.Surface((420, 140))
+        network_surface.fill((255, 255, 255))
+        self.draw_network(compiled_genome, network_surface, network_hor_padding, network_vert_padding, left_names_offset, right_names_offset, vert_names_offset, method="stretched", weight_mult=network_weight_mult, max_line_thickness=max_line_thickness)
+        info_surface = pygame.Surface((self.env_width - 420, 140))
+        info_surface.fill((255, 255, 255))
+        self.draw_info(neat_class, info_surface)
+        self.screen.blit(network_surface, (0, self.env_height))
+        self.screen.blit(info_surface, (420, self.env_height))
+        self.draw_ui_shell_no_graph()
 
 class InferenceVisualization:
     def __init__(self, env_width, env_height, screen, input_names, output_names):
