@@ -1,3 +1,4 @@
+
 import math
 
 class InferenceCompiledGenome:
@@ -14,8 +15,8 @@ class InferenceCompiledGenome:
                 self.input_size += 1
             if node[1] == "out":
                 self.output_size += 1
-        self.conn_values = {}          # dict: (from_node, to_node): value      (input * weight) 
-        
+        self.conn_values = {}          # dict: (from_node, to_node): value
+
     def softmax(self, inputs):
         max_val = max(inputs)
         exp_waarden = [math.exp(x - max_val) for x in inputs]
@@ -23,39 +24,48 @@ class InferenceCompiledGenome:
         return [geexp / som_exp for geexp in exp_waarden]
 
     def forward(self, inputs):
+        input_node_ids = [node_id for node_id, node_type in self.nodes if node_type == "in"]
+        output_node_ids = [node_id for node_id, node_type in self.nodes if node_type == "out"]
+        hidden_node_ids = [node_id for node_id, node_type in self.nodes if node_type == "hidden"]
+
         all_nodes = set()
         for integer, layertype in self.nodes:
             all_nodes.add(integer)
+
         node_values = {node_id: 0.0 for node_id in all_nodes}
-        for i in range(self.input_size):
-            node_id = i + 1
-            if node_id in node_values:
-                node_values[node_id] = inputs[i]
+
+        self.conn_values = {}
+
+        for i, node_id in enumerate(input_node_ids):
+            node_values[node_id] = inputs[i]
+
         sorted_nodes = sorted(list(all_nodes))
+
         for _ in range(2):
             next_values = {node_id: 0.0 for node_id in all_nodes}
-            for i in range(self.input_size):
-                next_values[i + 1] = inputs[i]
+
+            for i, node_id in enumerate(input_node_ids):
+                next_values[node_id] = inputs[i]
+
             for from_node, to_node in self.conns:
                 signal = node_values[from_node] * self.weights[(from_node, to_node)]
                 self.conn_values[(from_node, to_node)] = signal
                 next_values[to_node] += signal
+
             for node_id in sorted_nodes:
-                if node_id > self.input_size:
+                if node_id not in input_node_ids:
                     bias = self.biases.get(node_id, 0.0)
                     total_input = next_values[node_id] + bias
-                    try:
-                        node_values[node_id] = 1.0 / (1.0 + math.exp(-total_input))
-                    except OverflowError:
-                        node_values[node_id] = 0.0 if total_input < 0 else 1.0
+
+                    if self.use_softmax and node_id in output_node_ids:
+                        node_values[node_id] = total_input
+                    else:
+                        node_values[node_id] = math.tanh(total_input)
                 else:
                     node_values[node_id] = next_values[node_id]
-        outputs = []
-        for q in range(len(node_values) - self.input_size):
-            out_id = self.input_size + q + 1
-            if out_id in node_values:
-                outputs.append(node_values[out_id])
-        raw_outputs = outputs[:(len(self.biases) - self.input_size)]
+
+        raw_outputs = [node_values[node_id] for node_id in output_node_ids]
+
         if self.use_softmax:
             return self.softmax(raw_outputs)
         else:
